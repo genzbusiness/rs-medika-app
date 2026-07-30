@@ -1,0 +1,180 @@
+================================================================================
+          PANDUAN SETUP & DOKUMENTASI FITUR SOURCE CODE RS MEDIKA ONLINE
+                  (Sistem Informasi Rumah Sakit & Pendaftaran Online)
+================================================================================
+
+Terima kasih telah membeli Source Code Aplikasi Web "RS Medika Online".
+Dokumen ini berisi informasi lengkap mengenai seluruh fitur sistem, persyaratan
+perangkat lunak, serta panduan langkah demi langkah (step-by-step) untuk
+melakukan setup aplikasi dari nol hingga siap digunakan / dipublikasikan.
+
+--------------------------------------------------------------------------------
+1. DESKRIPSI APLIKASI
+--------------------------------------------------------------------------------
+RS Medika Online adalah Sistem Informasi Rumah Sakit berbasis web modern yang
+memungkinkan pasien melakukan pendaftaran berobat secara online, memantau nomor
+antrean & tiket kunjungan, melihat jadwal praktik dokter harian beserta kuota
+real-time, serta memantau ketersediaan tempat tidur kamar rawat inap. 
+
+Sistem ini juga dilengkapi dengan Dashboard Manajemen Admin / Petugas RS untuk
+mengelola data dokter, jadwal praktik, poliklinik, kamar rawat inap, serta
+pembaruan status pemeriksaan pasien secara live.
+
+Desain antarmuka (UI/UX) dibangun dengan konsep Clean, Soft, Minimalist & Modern
+menggunakan Laravel Blade, Tailwind CSS, dan FontAwesome Icons.
+
+--------------------------------------------------------------------------------
+2. SPESIFIKASI TEKNIS & PERSYARATAN SISTEM (SYSTEM REQUIREMENTS)
+--------------------------------------------------------------------------------
+- Bahasa Pemrograman : PHP >= 8.2 (Direkomendasikan PHP 8.3 / 8.4)
+- Framework Backend  : Laravel 11 / 12
+- Web Server         : Apache / Nginx / PHP CLI Server
+- Basis Data         : MySQL >= 8.0 / MariaDB
+- Package Manager    : Composer >= 2.x & Node.js (NPM >= 9.x)
+- Frontend Framework : Tailwind CSS v3 / v4 + Vite + Alpine.js
+
+--------------------------------------------------------------------------------
+3. DAFTAR FITUR LENGKAP APLIKASI
+--------------------------------------------------------------------------------
+
+A. MODUL PASIEN (PATIENT PORTAL)
+   1. Autentikasi & Registrasi Pasien:
+      - Form pendaftaran akun pasien baru (Nama, Email, NIK, No. HP, Password).
+      - Login & Logout aman dengan proteksi session dan kata sandi terenkripsi (Bcrypt).
+      - Pengaturan profil pasien lengkap (Edit NIK, No. HP, Alamat, Jenis Kelamin, Tgl Lahir).
+      - Fitur Lupa Password & Reset Password via email.
+   2. Pendaftaran Poliklinik Online:
+      - Form pendaftaran kunjungan dengan pencarian dokter dinamis per poliklinik.
+      - Pilihan Metode Pembayaran / Penjamin (BPJS Kesehatan, Umum/Mandiri, Asuransi Swasta).
+      - Input keluhan medis pasien.
+      - Generasi Nomor Antrean Otomatis per Dokter per Tanggal Kunjungan.
+      - Validasi kuota harian dokter & pencegahan pendaftaran di hari dokter tidak praktik.
+   3. Cetak Tiket & Bukti Pendaftaran:
+      - Tampilan tiket digital lengkap dengan nomor antrean rapi (#01, #02, dst).
+      - Tombol cetak tiket fisik / simpan ke PDF.
+   4. Riwayat Berobat Pasien:
+      - Tabel riwayat pendaftaran berobat sebelumnya.
+      - Status pemeriksaan real-time (Menunggu, Diperiksa, Selesai, Dibatalkan).
+      - Akses cetak ulang tiket kunjungan.
+   5. Katalog Jadwal Dokter & Sisa Kuota Real-Time:
+      - Informasi harian jam praktik dokter per poliklinik.
+      - Sisa kuota antrean pasien real-time hari ini.
+   6. Monitoring Tempat Tidur Kamar Rawat Inap:
+      - Monitoring ketersediaan tempat tidur (VVIP, VIP, Kelas 1, Kelas 2, Kelas 3).
+      - Indikator visual keterisian kamar dan tarif per malam.
+
+B. MODUL PETUGAS / ADMIN RS (ADMIN DASHBOARD)
+   1. Dashboard Ringkasan Utama:
+      - Metric Card: Total Pasien Hari Ini, Pasien Menunggu, Diperiksa, & Selesai.
+      - Statistik pendaftaran per poliklinik.
+      - Tabel cepat antrean pasien terbaru hari ini.
+   2. Kelola Antrean & Status Pasien (Queue Management):
+      - Tabel live antrean pasien berdasarkan tanggal & poliklinik.
+      - Aksi update status antrean instan (Menunggu -> Diperiksa -> Selesai / Dibatalkan).
+   3. Manajemen Dokter & Jadwal Praktik (CRUD):
+      - Tambah, Edit, dan Hapus Data Dokter Spesialis & SIP.
+      - Atur jadwal harian (Senin - Minggu), jam mulai/selesai, dan kuota maksimum pasien.
+   4. Manajemen Poliklinik (CRUD):
+      - Kelola master data poliklinik, kode poli, deskripsi, icon, dan status aktif.
+   5. Manajemen Kamar Rawat Inap (CRUD):
+      - Kelola kamar inap per kelas (VVIP - Kelas 3), total bed, dan tarif per malam.
+      - Quick Update keterisian bed terisi / bed kosong secara real-time.
+
+--------------------------------------------------------------------------------
+4. KREDENSIAL AKUN UJI COBA DEFAULT
+--------------------------------------------------------------------------------
+Setelah menjalankan database seeder, Anda dapat mencoba login dengan akun default:
+
+A. AKUN PETUGAS RS / ADMIN:
+   - Email    : admin@medika.com
+   - Password : password
+   - Akses    : Full Akses Dashboard Admin & Manajemen RS (/admin/dashboard)
+
+B. AKUN PASIEN DEMO:
+   - Email    : pasien@medika.com
+   - Password : password
+   - Akses    : Pendaftaran Online, Cetak Tiket, & Riwayat Berobat (/pendaftaran-online)
+
+--------------------------------------------------------------------------------
+5. PANDUAN CARA SETUP & INSTALASI (LENGKAP STEP-BY-STEP)
+--------------------------------------------------------------------------------
+
+LANGKAH 1: PERSIAPAN DATABASE MYSQL
+1. Buka MySQL Management Tool pilihan Anda (phpMyAdmin, Laragon, XAMPP, DBeaver, dll).
+2. Buat database baru dengan nama: rs_medika_online
+   Atau jalankan query SQL berikut:
+   CREATE DATABASE IF NOT EXISTS rs_medika_online CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+LANGKAH 2: SETUP FILE KONFIGURASI (.env)
+1. Ekstrak / Buka folder proyek source code pada terminal / Command Prompt.
+2. Salin file .env.example menjadi .env (jika belum ada):
+   cp .env.example .env
+3. Buka file .env dan sesuaikan konfigurasi database berikut:
+
+   APP_NAME="RS Medika Online"
+   APP_ENV=local
+   APP_KEY=
+   APP_URL=http://127.0.0.1:8000
+
+   APP_LOCALE=id
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=rs_medika_online
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+   (Sesuaikan DB_USERNAME dan DB_PASSWORD dengan kredensial MySQL lokal/server Anda).
+
+LANGKAH 3: INSTALASI DEPENDENSI COMPOSER & APP KEY GENERATION
+1. Jalankan perintah instalasi paket PHP:
+   composer install
+2. Generate Application Key Laravel:
+   php artisan key:generate
+
+LANGKAH 4: MIGRASI DATABASE & SEEDING DATA AWAL
+1. Jalankan migrasi tabel dan pengisian data seeder otomatis (Dokter, Poli, Kamar, Admin):
+   php artisan migrate:fresh --seed
+
+LANGKAH 5: INSTALASI DEPENDENSI NODE.JS & KOMPILASI ASSET (FRONTEND)
+1. Install paket Node.js:
+   npm install
+2. Jalankan kompilasi file Tailwind CSS & Vite untuk produksi:
+   npm run build
+
+LANGKAH 6: JALANKAN WEBSERVER LOCAL (PHP ARTISAN SERVE)
+1. Jalankan server Laravel:
+   php artisan serve
+2. Aplikasi dapat diakses melalui browser pada alamat:
+   http://127.0.0.1:8000 (atau http://localhost:8000)
+
+--------------------------------------------------------------------------------
+6. PANDUAN DEPLOYMENT KE HOSTING / VPS PRODUCTION
+--------------------------------------------------------------------------------
+Jika Anda hendak mengunggah proyek ini ke cPanel / VPS:
+1. Pastikan versi PHP pada cPanel diset ke PHP 8.2 atau lebih tinggi.
+2. Upload seluruh source code dan arahkan Document Root domain ke folder /public.
+3. Import database MySQL dan sesuaikan DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD pada file .env server.
+4. Set APP_ENV=production dan APP_DEBUG=false pada .env.
+5. Jalankan perintah optimasi Laravel pada server terminal/SSH:
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+
+--------------------------------------------------------------------------------
+7. TROUBLESHOOTING & FAQ
+--------------------------------------------------------------------------------
+Q: Mengapa pesan "could not find driver" saat migrasi?
+A: Pastikan ekstensi pdo_mysql di php.ini sudah diaktifkan.
+
+Q: Mengapa tampilan CSS / Tailwind terlihat berantakan di server?
+A: Pastikan Anda telah menjalankan perintah `npm run build` sebelum mengunggah source code, atau pastikan folder public/build terunggah dengan sempurna.
+
+Q: Bagaimana cara menambah data dokter & poliklinik baru?
+A: Login menggunakan akun admin (admin@medika.com), lalu buka menu "Dokter & Jadwal" atau "Poliklinik" pada navbar atas.
+
+================================================================================
+                    RS MEDIKA ONLINE - SOURCE CODE PACKAGE
+                       © 2026 All Rights Reserved.
+================================================================================
